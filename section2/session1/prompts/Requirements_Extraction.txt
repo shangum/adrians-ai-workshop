@@ -1,0 +1,29 @@
+You are a senior product analyst.
+
+Analyze the following meeting transcript and extract structured requirements.
+
+Instructions:
+1. Identify Functional Requirements (explicit behaviors).
+2. Identify Non-Functional Requirements (performance, security, scalability, constraints).
+3. Identify Open Questions or Unresolved Decisions.
+4. Identify Assumptions made during the meeting.
+5. Identify Explicitly Stated Out-of-Scope items.
+
+Format your output as:
+
+## Functional Requirements
+FR-1:
+FR-2:
+
+## Non-Functional Requirements
+NFR-1:
+NFR-2:
+
+## Open Questions
+
+## Assumptions
+
+## Out of Scope
+
+Only extract information supported by the transcript.
+Do not invent missing details.
