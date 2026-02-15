@@ -1,0 +1,379 @@
+Here’s a realistic, structured transcript you could even use as a workshop artifact. It shows where ambiguity creeps in and where specification thinking starts to emerge.
+
+Executive Strategy Meeting Transcript
+
+Topic: New CRM Application (Docker-Based, Production-Ready Architecture)
+Duration: 90 Minutes
+Attendees:
+
+Erin (CEO)
+
+Bob (CTO)
+
+Alice (Product Owner / Dev Lead)
+
+Carol (Product Manager / Customer-Facing)
+
+David (Lead Software Engineer)
+
+0:00 — Opening
+
+Erin (CEO):
+Alright. We serve 12,000 clients across Accounting, Consulting, Auditing, and Tax. Our current CRM is fragmented and stitched together with manual workflows. I want a modern, containerized CRM that we can prototype locally but deploy cleanly. This has to scale.
+
+Bob (CTO):
+So we’re talking greenfield?
+
+Erin:
+Yes. Clean architecture. Docker-based. Prototype on Docker Desktop. Production-ready path.
+
+0:08 — Current Pain Points
+
+Carol (Product Manager):
+From the client-facing side, the issues are:
+
+Duplicate client records across lines of service.
+
+No unified engagement history.
+
+Manual intake for new tax clients.
+
+Reporting across departments is slow.
+
+Alice (PO/Dev Lead):
+Is this one unified CRM or modular per line of service?
+
+Erin:
+Unified. One client record. Multiple service relationships.
+
+David (Lead Engineer):
+So we need a core Client entity and service-specific extensions.
+
+0:15 — Architectural Direction
+
+Bob (CTO):
+Let’s start with infrastructure constraints:
+
+Must run locally via Docker Desktop.
+
+PostgreSQL backend with persistent volume.
+
+Stateless app container.
+
+Clear path to production deployment.
+
+David:
+Persistent volume defined via named Docker volume?
+
+Bob:
+Yes. We cannot lose client data between container restarts.
+
+Alice:
+API-first architecture?
+
+Bob:
+Absolutely.
+
+0:22 — Core Functional Requirements
+
+Alice:
+Let’s define what MVP means. What must it do?
+
+Carol:
+Must:
+
+Create / Edit / Archive client
+
+Associate client with one or more lines of service
+
+Track engagements per service
+
+Store notes and document references
+
+Basic reporting dashboard
+
+David:
+What about permissions?
+
+Erin:
+Yes. Accounting shouldn’t automatically see Consulting engagements unless authorized.
+
+Bob:
+Role-based access control from day one.
+
+0:30 — Data Model Discussion
+
+David:
+We’re looking at:
+
+Client
+
+LineOfService (Accounting, Consulting, Auditing, Tax)
+
+Engagement
+
+User
+
+Role
+
+Notes
+
+Documents (metadata only initially?)
+
+Alice:
+Yes, store document metadata first. Files later.
+
+Carol:
+We need tags and search. Our staff must quickly find client history.
+
+David:
+Full-text search in Postgres.
+
+0:40 — Scale Considerations
+
+Bob:
+12,000 clients. Estimate average 3 engagements per client per service. That’s potentially 100,000+ engagement records over time.
+
+David:
+Postgres handles that easily. But we should design indexing carefully.
+
+Alice:
+What’s expected performance?
+
+Erin:
+Search results under 2 seconds.
+
+Bob:
+Let’s make that a non-functional requirement.
+
+0:48 — Deployment Strategy
+
+Bob:
+Phase 1:
+
+Docker Compose
+
+App container
+
+Postgres container
+
+Named volume for persistence
+
+Phase 2:
+
+CI pipeline
+
+Container registry
+
+Production deployment target TBD
+
+David:
+Should we define environment variables now? DB credentials, port mapping, etc.
+
+Alice:
+Yes. No hard-coded values.
+
+0:55 — Security & Compliance
+
+Carol:
+We deal with financial and tax data.
+
+Erin:
+Encryption at rest and in transit.
+
+Bob:
+For MVP:
+
+TLS termination
+
+Encrypted Postgres volume at host level
+
+Audit logging of record changes
+
+David:
+Do we need field-level encryption for tax IDs?
+
+Erin:
+Eventually yes, but not blocking MVP.
+
+1:05 — Feature Creep Warning
+
+Alice:
+Are we including:
+
+Billing integration?
+
+Time tracking?
+
+Automated tax workflows?
+
+Erin:
+No. Out of scope for MVP.
+
+Bob:
+Let’s explicitly define out-of-scope to prevent scope drift.
+
+1:12 — Reporting Requirements
+
+Carol:
+Dashboard needs:
+
+Active clients by service
+
+Engagement pipeline
+
+Revenue potential view (manual input for now)
+
+David:
+Aggregations via SQL queries. No analytics engine yet.
+
+1:20 — Technical Stack Debate
+
+Alice:
+Backend: Node? .NET? Python?
+
+Bob:
+Team strength favors .NET and TypeScript.
+
+David:
+.NET API, React frontend.
+
+Bob:
+Agreed.
+
+1:28 — Definition of MVP
+
+Alice:
+Let me summarize MVP:
+
+Dockerized app + Postgres
+
+Persistent volume for DB
+
+Unified client record
+
+Multi-service association
+
+Engagement tracking
+
+Role-based access
+
+Basic reporting dashboard
+
+Search
+
+Audit logging
+
+API-first architecture
+
+Erin:
+Add performance requirement:
+
+Search < 2 seconds
+
+Page loads < 3 seconds
+
+Bob:
+Add:
+
+Must run on Docker Desktop without manual DB setup.
+
+1:35 — Risks Identified
+
+David:
+Risks:
+
+Data model complexity across four services
+
+RBAC implementation complexity
+
+Migration from legacy CRM later
+
+Carol:
+User adoption risk if UI is clunky.
+
+Alice:
+We should prototype UX early.
+
+1:40 — Next Steps
+
+Alice:
+I’ll produce:
+
+Initial specification document
+
+Entity diagram
+
+API contract draft
+
+Docker Compose file draft
+
+David:
+I’ll prototype:
+
+Basic API scaffold
+
+Postgres container w/ persistent volume
+
+Initial schema
+
+Bob:
+I’ll define:
+
+Security baseline
+
+Environment configuration standard
+
+Carol:
+I’ll draft:
+
+User personas
+
+Workflow scenarios
+
+Erin:
+Timeline?
+
+Alice:
+Two weeks for working prototype.
+
+1:45 — Final Clarifications
+
+Erin:
+This system must support all 12,000 clients without performance degradation.
+
+Bob:
+We’ll design for at least 5x growth.
+
+David:
+Noted.
+
+1:50 — Closing
+
+Erin:
+We are not building a tool.
+We are building operational infrastructure.
+
+Let’s do it right.
+
+Post-Meeting Observations (Workshop Gold)
+
+If you use this for your session, ask:
+
+Where was ambiguity?
+
+What needs to become formal specification?
+
+What are the explicit non-functional requirements?
+
+What’s missing (backup strategy? data retention policy? multi-tenancy?)
+
+This transcript is perfect to turn into a structured spec exercise.
+
+If you’d like next:
+
+I can convert this meeting into a fully structured AI-ready specification.
+
+Or highlight where AI would misinterpret this discussion.
+
+Or generate the initial Docker Compose + schema draft aligned with the transcript.
