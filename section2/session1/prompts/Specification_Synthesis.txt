@@ -1,0 +1,15 @@
+You are converting a meeting transcript into a formal AI-ready feature specification.
+
+Using only information from the transcript:
+
+1. Write a clear Problem Statement.
+2. Define Scope (In Scope / Out of Scope).
+3. Generate Functional Requirements (numbered, deterministic).
+4. Generate Non-Functional Requirements.
+5. Define Data Entities mentioned or implied.
+6. Draft Acceptance Criteria using Given / When / Then format.
+7. Identify items that must be clarified before development (Definition of Ready gaps).
+
+Do not invent functionality.
+If something is unclear, mark it as "Requires Clarification."
+Be precise and structured.
