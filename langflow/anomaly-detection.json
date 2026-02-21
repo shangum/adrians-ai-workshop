@@ -1,0 +1,34 @@
+{
+  "name": "Audit Log Anomaly Detector",
+  "description": "Analyzes audit logs for suspicious patterns like bulk deletions or cross-department access.",
+  "nodes": [
+    {
+      "id": "input-1",
+      "type": "TextInput",
+      "data": { "label": "Audit Logs JSON" }
+    },
+    {
+      "id": "prompt-1",
+      "type": "PromptTemplate",
+      "data": {
+        "template": "Analyze the following audit logs from the last 24 hours for security anomalies. \nSpecifically look for:\n1. Bulk record deletions or archivals.\n2. Users accessing records outside their line of service (if user department is provided).\n3. Rapid successive changes to sensitive entities.\n\nLogs: {audit_logs}\n\nReturn a JSON report with 'anomalies' (list of objects with description and severity) and a 'summary'.",
+        "input_variables": ["audit_logs"]
+      }
+    },
+    {
+      "id": "llm-1",
+      "type": "ChatOpenAI",
+      "data": { "model_name": "gpt-4o", "temperature": 0 }
+    },
+    {
+      "id": "output-1",
+      "type": "TextOutput",
+      "data": { "label": "Anomaly Report" }
+    }
+  ],
+  "edges": [
+    { "source": "input-1", "target": "prompt-1" },
+    { "source": "prompt-1", "target": "llm-1" },
+    { "source": "llm-1", "target": "output-1" }
+  ]
+}

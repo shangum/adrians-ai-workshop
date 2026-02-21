@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id              String         @id @default(uuid())
+  username        String         @unique
+  email           String         @unique
+  password        String
+  role            Role           @default(STAFF)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  lineOfServiceId String?
+  auditLogs       AuditLog[]
+  engagements     Engagement[]
+  notes           Note[]
+  lineOfService   LineOfService? @relation(fields: [lineOfServiceId], references: [id])
+}
+
+model Client {
+  id               String                   @id @default(uuid())
+  name             String
+  email            String?                  @unique
+  phone            String?
+  createdAt        DateTime                 @default(now())
+  updatedAt        DateTime                 @updatedAt
+  isArchived       Boolean                  @default(false)
+  taxId            String?                  @unique
+  search_vector    Unsupported("tsvector")?
+  documentMetadata DocumentMetadata[]
+  engagements      Engagement[]
+  notes            Note[]
+
+  @@index([search_vector], type: Gin)
+}
+
+model LineOfService {
+  id          String       @id @default(uuid())
+  name        String       @unique
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  engagements Engagement[]
+  users       User[]
+}
+
+model Engagement {
+  id               String             @id @default(uuid())
+  status           String             @default("OPEN")
+  startDate        DateTime?
+  endDate          DateTime?
+  clientId         String
+  lineOfServiceId  String
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  ownerId          String?
+  documentMetadata DocumentMetadata[]
+  client           Client             @relation(fields: [clientId], references: [id])
+  lineOfService    LineOfService      @relation(fields: [lineOfServiceId], references: [id])
+  owner            User?              @relation(fields: [ownerId], references: [id])
+  notes            Note[]
+}
+
+model Note {
+  id            String                   @id @default(uuid())
+  content       String
+  authorId      String
+  clientId      String?
+  engagementId  String?
+  createdAt     DateTime                 @default(now())
+  updatedAt     DateTime                 @updatedAt
+  search_vector Unsupported("tsvector")?
+  author        User                     @relation(fields: [authorId], references: [id])
+  client        Client?                  @relation(fields: [clientId], references: [id])
+  engagement    Engagement?              @relation(fields: [engagementId], references: [id])
+
+  @@index([search_vector], type: Gin)
+}
+
+model DocumentMetadata {
+  id           String      @id @default(uuid())
+  name         String
+  uri          String
+  clientId     String?
+  engagementId String?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  client       Client?     @relation(fields: [clientId], references: [id])
+  engagement   Engagement? @relation(fields: [engagementId], references: [id])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  entityName String
+  entityId   String
+  action     String
+  userId     String?
+  payload    Json?
+  timestamp  DateTime @default(now())
+  user       User?    @relation(fields: [userId], references: [id])
+}
+
+enum Role {
+  ADMIN
+  MANAGER
+  STAFF
+}

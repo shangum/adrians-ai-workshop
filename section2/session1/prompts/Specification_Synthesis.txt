@@ -4,11 +4,12 @@ Using only information from the transcript:
 
 1. Write a clear Problem Statement.
 2. Define Scope (In Scope / Out of Scope).
-3. Generate Functional Requirements (numbered, deterministic).
-4. Generate Non-Functional Requirements.
+3. Use Functional Requirements (numbered, deterministic) from requirements_document.md.
+4. Use Non-Functional Requirements from requirements_document.md.
 5. Define Data Entities mentioned or implied.
 6. Draft Acceptance Criteria using Given / When / Then format.
 7. Identify items that must be clarified before development (Definition of Ready gaps).
+8. Generate a Product Backlog organized by Epics, Features, and Product Backlog Items (PBIs) for the MVP.
 
 Do not invent functionality.
 If something is unclear, mark it as "Requires Clarification."
